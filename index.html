@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vendor — Get a quote in under a minute</title>
+<meta name="description" content="Pick a service, see an instant estimate, and send your booking on WhatsApp. Tap to call, check opening hours, and get directions.">
+<meta name="theme-color" content="#0b5d3b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="hero">
+  <p class="badge" id="sampleBadge" hidden>Sample demo — details will be replaced for the real vendor</p>
+  <h1 id="businessName">Your Business</h1>
+  <p class="tagline" id="tagline"></p>
+  <p class="open-status"><span class="dot" id="openDot" aria-hidden="true"></span><span id="openText">Checking hours…</span></p>
+  <div class="hero-actions">
+    <a class="btn btn-primary" id="callBtn" href="#">Call now</a>
+    <a class="btn btn-whatsapp" id="heroWhatsappBtn" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+    <a class="btn btn-ghost" href="#quote">Get a quote ↓</a>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="servicesHeading">
+    <h2 id="servicesHeading">Services &amp; prices</h2>
+    <p class="hint">Prices are starting points. Tick what you need below and the quote builder will work out an estimate.</p>
+    <div id="serviceList" class="service-list"></div>
+  </section>
+
+  <section id="quote" aria-labelledby="quoteHeading">
+    <h2 id="quoteHeading">Build your quote</h2>
+    <p class="hint">Pick your services above, then urgency and area. The estimate updates instantly — final price is confirmed on WhatsApp before any work starts.</p>
+
+    <fieldset>
+      <legend>How fast do you need it?</legend>
+      <div id="urgencyList" class="option-list"></div>
+    </fieldset>
+
+    <label class="field-label" for="zoneSelect">Your area</label>
+    <select id="zoneSelect" class="field"></select>
+
+    <div class="grid-2">
+      <div>
+        <label class="field-label" for="customerName">Your name</label>
+        <input id="customerName" class="field" type="text" autocomplete="name" placeholder="e.g. Adaeze">
+      </div>
+      <div>
+        <label class="field-label" for="neededDate">Date you need it <span class="optional">(optional)</span></label>
+        <input id="neededDate" class="field" type="date">
+      </div>
+    </div>
+
+    <label class="field-label" for="notes">Anything else? <span class="optional">(optional)</span></label>
+    <textarea id="notes" class="field" rows="3" placeholder="Phone model, what's wrong, where to meet…"></textarea>
+
+    <div class="summary" id="summaryBox" aria-live="polite">
+      <p class="summary-title">Your estimate</p>
+      <p id="summaryText">Tick at least one service above to see your estimate.</p>
+      <p class="summary-total" id="summaryTotal"></p>
+    </div>
+    <p class="error" id="quoteError" role="alert" hidden>Please tick at least one service first.</p>
+
+    <div class="quote-actions">
+      <button type="button" class="btn btn-whatsapp btn-big" id="sendWhatsappBtn">Send booking on WhatsApp →</button>
+      <button type="button" class="btn btn-ghost" id="copyQuoteBtn">Copy quote text</button>
+    </div>
+    <p class="hint" id="copyStatus" aria-live="polite"></p>
+  </section>
+
+  <section aria-labelledby="visitHeading">
+    <h2 id="visitHeading">Find us &amp; opening hours</h2>
+    <p id="addressText"></p>
+    <p><a class="btn btn-ghost" id="directionsBtn" href="#" target="_blank" rel="noopener">Get directions ↗</a></p>
+    <ul class="hours" id="hoursList"></ul>
+  </section>
+
+  <section id="paymentSection" aria-labelledby="paymentHeading" hidden>
+    <h2 id="paymentHeading">Payment details</h2>
+    <dl class="payment-box">
+      <div><dt>Bank</dt><dd id="payBank"></dd></div>
+      <div><dt>Account number</dt><dd><span id="payNumber"></span> <button type="button" class="mini-btn" id="copyAccountBtn">Copy</button></dd></div>
+      <div><dt>Account name</dt><dd id="payName"></dd></div>
+    </dl>
+    <p class="hint" id="payNote"></p>
+  </section>
+</main>
+
+<footer>
+  <p id="footerText"></p>
+  <p class="fine">Estimates are guides only. The final price is agreed on WhatsApp before work starts.</p>
+</footer>
+
+<nav class="sticky-bar" aria-label="Quick contact">
+  <a id="stickyCall" href="#">Call</a>
+  <a href="#quote">Quote</a>
+  <a id="stickyWhatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+</nav>
+
+<script src="vendor.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

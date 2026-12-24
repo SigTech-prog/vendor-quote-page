@@ -1,0 +1,9 @@
+{
+  "name": "Vendor quote page",
+  "short_name": "Quote",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f4f6f3",
+  "theme_color": "#0b5d3b",
+  "icons": []
+}
